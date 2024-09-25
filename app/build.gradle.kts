@@ -59,6 +59,8 @@ dependencies {
 
     // LiveData support for Room
     implementation ("androidx.room:room-ktx:2.6.1")
+    implementation ("androidx.lifecycle:lifecycle-livedata-ktx:2.6.2")
+    implementation ("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
 
     // RxJava3 support for Room
     implementation ("androidx.room:room-rxjava3:2.6.1")

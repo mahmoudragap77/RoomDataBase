@@ -9,20 +9,21 @@ import androidx.room.Update
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.core.Single
+import kotlinx.coroutines.flow.Flow
 
 
 @Dao
 interface NoteDao {
     @Insert
-    fun insertNote(note: Note) :Completable
+    suspend fun insertNote(note: Note)
 
     @Delete
-    fun deleteNote(note: Note) :Completable
+    suspend fun deleteNote(note: Note)
 
     @Update
-    fun updateNote(note: Note) :Completable
+    suspend fun updateNote(note: Note)
 
     @Query("SELECT * FROM NOTES_TABLE ORDER By id Desc")
-    fun getAllNotes(): LiveData<List<Note>>
+    fun getAllNotes(): Flow<List<Note>>
 
 }

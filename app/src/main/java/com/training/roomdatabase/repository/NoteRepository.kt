@@ -9,9 +9,9 @@ class NoteRepository {
 
     private val dao = NoteDataBase.getInstanceWithoutContext().getNoteDao()
 
-    fun insertNote(note: Note) :Completable {
+    suspend fun insertNote(note: Note)  {
         return dao.insertNote(note)
     }
 
-    fun getAllNote() :LiveData<List<Note>> = dao.getAllNotes()
+     fun getAllNote() = dao.getAllNotes()
 }
