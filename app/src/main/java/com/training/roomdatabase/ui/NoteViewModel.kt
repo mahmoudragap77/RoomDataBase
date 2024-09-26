@@ -10,6 +10,7 @@ import com.training.roomdatabase.database.Note
 import com.training.roomdatabase.repository.NoteRepository
 import io.reactivex.rxjava3.schedulers.Schedulers
 import kotlinx.coroutines.launch
+import java.util.Date
 
 class NoteViewModel : ViewModel() {
 
@@ -22,7 +23,7 @@ class NoteViewModel : ViewModel() {
     fun addNote(){
         viewModelScope.launch {
            _newNoteText.value?.let {
-               repository.insertNote(Note(0, true, it, "12/12/2023"))
+               repository.insertNote(Note(0, true, it, Date()))
                _newNoteText.postValue("")
            }
 
