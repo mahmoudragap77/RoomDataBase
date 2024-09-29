@@ -19,14 +19,13 @@
         <EditText
             android:id="@+id/editText"
             android:layout_width="300dp"
-            android:layout_height="68dp"
+            android:layout_height="0dp"
             android:layout_marginTop="16dp"
             android:autofillHints=""
             android:hint="add note"
             android:text="@={viewModel._newNoteText}"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_goneMarginTop="16dp" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <Button
             android:layout_width="0dp"
@@ -35,9 +34,17 @@
             android:onClick="@{() -> viewModel.addNote()}"
             android:text="add note"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="1.0"
             app:layout_constraintStart_toEndOf="@+id/editText"
             app:layout_constraintTop_toTopOf="parent" />
+
+        <EditText
+            android:id="@+id/editText2"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_margin="16dp"
+            android:text="@={viewModel.filterNote}"
+            app:layout_constraintTop_toBottomOf="@+id/editText"
+            tools:layout_editor_absoluteX="16dp" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerView"
@@ -45,9 +52,8 @@
             android:layout_height="0dp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editText"
-            tools:layout_editor_absoluteX="16dp"
-            tools:listitem="@layout/note_item"/>
+            app:layout_constraintTop_toBottomOf="@+id/editText2"
+            tools:listitem="@layout/note_item" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

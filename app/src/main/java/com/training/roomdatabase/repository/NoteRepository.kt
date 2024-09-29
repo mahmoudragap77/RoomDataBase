@@ -14,4 +14,7 @@ class NoteRepository {
     }
 
      fun getAllNote() = dao.getAllNotes()
+
+    suspend fun getFilterNote(search : String) = dao.getFilterNote("%$search%")
+
 }

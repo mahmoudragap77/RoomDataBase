@@ -26,4 +26,7 @@ interface NoteDao {
     @Query("SELECT * FROM NOTES_TABLE ORDER By id Desc")
     fun getAllNotes(): Flow<List<Note>>
 
+    @Query("SELECT * FROM NOTES_TABLE WHERE content LIKE :search ORDER By id Desc")
+    suspend fun getFilterNote(search : String): List<Note>
+
 }
