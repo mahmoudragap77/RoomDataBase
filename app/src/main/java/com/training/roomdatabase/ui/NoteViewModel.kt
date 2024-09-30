@@ -42,7 +42,7 @@ class NoteViewModel : ViewModel() {
     fun addNote(){
         viewModelScope.launch {
            _newNoteText.value?.let {
-               repository.insertNote(Note(0, true, it, Date()))
+               repository.insertNote(Note(0, true, it, Date(),5))
                _newNoteText.postValue("")
            }
 

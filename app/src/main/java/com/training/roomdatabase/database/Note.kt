@@ -9,5 +9,6 @@ data class Note(
     @PrimaryKey(autoGenerate = true) val id: Int,
     val isImportant: Boolean,
     val content: String,
-    val date : Date,
+    val dateTime : Date,
+    val reminderTime:Int?
 )

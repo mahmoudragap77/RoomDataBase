@@ -16,6 +16,11 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        kapt {
+            arguments {
+                arg("room.schemaLocation", "$projectDir/schemas")
+            }
+        }
     }
 
     buildTypes {
@@ -47,23 +52,25 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.room.common)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
     // Room database
-    implementation ("androidx.room:room-runtime:2.6.1")
+    val room_version ="2.6.1"
+    implementation ("androidx.room:room-runtime:$room_version")
 
     // Room compiler (for annotation processing)
-    kapt ("androidx.room:room-compiler:2.6.1")
+    kapt ("androidx.room:room-compiler:$room_version")
 
     // LiveData support for Room
-    implementation ("androidx.room:room-ktx:2.6.1")
+    implementation ("androidx.room:room-ktx:$room_version")
     implementation ("androidx.lifecycle:lifecycle-livedata-ktx:2.6.2")
     implementation ("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
 
     // RxJava3 support for Room
-    implementation ("androidx.room:room-rxjava3:2.6.1")
+    implementation ("androidx.room:room-rxjava3:$room_version")
 
 
     // Coroutines (for Kotlin)
